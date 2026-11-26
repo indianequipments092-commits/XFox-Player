@@ -49,6 +49,12 @@ jobs:
           Copy-Item ..\xfox-player.html src\index.html -Force
           Get-ChildItem src\index.html, src\loader.html | Select-Object Name, Length
 
+      - name: Install Pillow (for icon generation)
+        # FIX: windows-latest has no Pillow preinstalled, so the icon step
+        # failed with ModuleNotFoundError. Install it first.
+        shell: pwsh
+        run: python -m pip install pillow
+
       - name: Generate placeholder icons (if missing)
         # The fox-mark PNG/ICO are generated at build time from a small
         # Python drawing (same design as assets/icon.svg). Replace
