@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XFox Player — loading…</title>
+<!--
+  XFox Player — Windows (Tauri) local loader.
+  This file is the Tauri start page (bundled in src/loader.html).
+  It tries the published loader first; if the PC is offline it falls
+  back to the bundled src/index.html (the last version shipped with
+  the installer). Same URLs as the Android loader.
+-->
+<style>
+  body{background:#0e0e11;color:#f5f5f7;font-family:system-ui,Arial,sans-serif;
+    display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}
+  a{color:#ff6a00}
+  .mut{color:#a1a1b0;font-size:14px}
+</style>
+</head>
+<body>
+  <div>
+    <div style="font-size:44px">🦊</div>
+    <h1 style="margin:8px 0 4px">XFox Player</h1>
+    <p class="mut" id="msg">Checking for the latest version…</p>
+    <p><a href="./index.html">Continue offline with the bundled version</a></p>
+  </div>
+  <script>
+    var REMOTE_LOADER = 'https://indianequipments092-commits.github.io/XFox-Player/loader.html';
+    var TIMEOUT_MS = 6000;
+    function goLocal(reason) {
+      var m = document.getElementById('msg');
+      if (m) m.textContent = 'No internet (' + reason + ') — opening the bundled version.';
+      setTimeout(function () { location.replace('./index.html'); }, 900);
+    }
+    (function () {
+      var done = false;
+      var timer = setTimeout(function () { if (!done) { done = true; goLocal('timed out'); } }, TIMEOUT_MS);
+      // GitHub Pages sends Access-Control-Allow-Origin: * so a normal
+      // fetch works. If it ever stops doing so, this falls back to local —
+      // the app never gets stuck on a dead loader.
+      fetch(REMOTE_LOADER + '?ping=' + Date.now(), { cache: 'no-store', signal: AbortSignal.timeout(TIMEOUT_MS) })
+        .then(function (r) {
+          if (done) return; done = true; clearTimeout(timer);
+          if (r.ok) location.replace(REMOTE_LOADER + '?v=' + Date.now());
+          else goLocal('server said ' + r.status);
+        })
+        .catch(function () { if (!done) { done = true; clearTimeout(timer); goLocal('offline'); } });
+    })();
+  </script>
+</body>
+</html>

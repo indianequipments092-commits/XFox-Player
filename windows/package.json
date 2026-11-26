@@ -1,0 +1,1 @@
+{"dependencies":{"@tauri-apps/api":"^2.1.0"},"devDependencies":{"@tauri-apps/cli":"^2.1.0"},"name":"xfox-player-windows","private":true,"scripts":{"build":"tauri build","dev":"tauri dev"},"version":"1.0.0"}
