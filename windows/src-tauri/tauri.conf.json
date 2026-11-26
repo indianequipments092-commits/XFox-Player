@@ -1,1 +1,84 @@
-{"app":{"security":{"csp":"default-src 'self' https://indianequipments092-commits.github.io https://commondatastorage.googleapis.com https://storage.googleapis.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'"},"windows":[{"height":800,"label":"main","minHeight":600,"minWidth":900,"title":"XFox Player","url":"loader.html","width":1280}]},"build":{"beforeBuildCommand":"echo \"XFox Player is a single-file app — no frontend build step; src/loader.html is the start page, src/index.html is the bundled offline fallback.\"","beforeDevCommand":"","devUrl":"http://localhost:1420","frontendDist":"../src"},"bundle":{"active":true,"category":"Multimedia","copyright":"Copyright © 2026 XFox Player","createUpdaterArtifacts":false,"externalBin":[],"fileAssociations":[{"description":"Video file","ext":["mp4","mkv","avi","mov","webm","wmv","flv","3gp","mpg","mpeg","ts","m2ts","vob","ogv","m4v"],"mimeType":"video/*","name":"XFox Video","role":"Viewer"},{"description":"Audio file","ext":["mp3","flac","wav","opus","ogg","m4a","aac"],"mimeType":"audio/*","name":"XFox Audio","role":"Viewer"}],"icon":["icons/icon.ico","icons/icon.png"],"longDescription":"XFox Player — Universal Video & Audio Player for Windows. Offline-first, no account, no ads.","shortDescription":"Universal Video & Audio Player","targets":["msi","nsis"]},"identifier":"com.xfox.player","productName":"XFox Player","version":"1.0.0"}
+{
+  "app": {
+    "security": {
+      "csp": "default-src 'self' https://indianequipments092-commits.github.io https://commondatastorage.googleapis.com https://storage.googleapis.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'"
+    },
+    "windows": [
+      {
+        "height": 800,
+        "label": "main",
+        "minHeight": 600,
+        "minWidth": 900,
+        "title": "XFox Player",
+        "url": "loader.html",
+        "width": 1280
+      }
+    ]
+  },
+  "build": {
+    "beforeBuildCommand": "echo \"XFox Player is a single-file app \u2014 no frontend build step; src/loader.html is the start page, src/index.html is the bundled offline fallback.\"",
+    "beforeDevCommand": "",
+    "devUrl": "http://localhost:1420",
+    "frontendDist": "../src"
+  },
+  "bundle": {
+    "active": true,
+    "category": "Video",
+    "copyright": "Copyright \u00a9 2026 XFox Player",
+    "createUpdaterArtifacts": false,
+    "externalBin": [],
+    "fileAssociations": [
+      {
+        "description": "Video file",
+        "ext": [
+          "mp4",
+          "mkv",
+          "avi",
+          "mov",
+          "webm",
+          "wmv",
+          "flv",
+          "3gp",
+          "mpg",
+          "mpeg",
+          "ts",
+          "m2ts",
+          "vob",
+          "ogv",
+          "m4v"
+        ],
+        "mimeType": "video/*",
+        "name": "XFox Video",
+        "role": "Viewer"
+      },
+      {
+        "description": "Audio file",
+        "ext": [
+          "mp3",
+          "flac",
+          "wav",
+          "opus",
+          "ogg",
+          "m4a",
+          "aac"
+        ],
+        "mimeType": "audio/*",
+        "name": "XFox Audio",
+        "role": "Viewer"
+      }
+    ],
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "longDescription": "XFox Player \u2014 Universal Video & Audio Player for Windows. Offline-first, no account, no ads.",
+    "shortDescription": "Universal Video & Audio Player",
+    "targets": [
+      "msi",
+      "nsis"
+    ]
+  },
+  "identifier": "com.xfox.player",
+  "productName": "XFox Player",
+  "version": "1.0.0"
+}
