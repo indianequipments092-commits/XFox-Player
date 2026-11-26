@@ -1,0 +1,74 @@
+name: Build Windows
+
+# XFox Player — Windows desktop build (Tauri v2).
+# Runs on GitHub's Windows runner: installs Node + Rust, copies the
+# single-file app into windows/src/index.html, builds the Tauri app and
+# uploads the MSI + NSIS installers as workflow artifacts.
+# The HTML itself auto-updates through the loader (see docs/UPDATE-SYSTEM.md),
+# so this workflow only runs for Windows/native changes or manual dispatch.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - windows/**
+      - .github/workflows/build-windows.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: windows
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          # No `cache: npm` — there is no package-lock.json in windows/ yet.
+
+      - name: Set up Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Copy app HTML into the Tauri frontend
+        # Source of truth is the single-file app at repo root.
+        # src/index.html is the OFFLINE FALLBACK; online, src/loader.html
+        # (the Tauri start page) redirects to the published loader.
+        shell: pwsh
+        run: |
+          Copy-Item ..\xfox-player.html src\index.html -Force
+          Get-ChildItem src\index.html, src\loader.html | Select-Object Name, Length
+
+      - name: Generate placeholder icons (if missing)
+        # The fox-mark PNG/ICO are generated at build time from a small
+        # Python drawing (same design as assets/icon.svg). Replace
+        # windows/src-tauri/icons/icon.png + icon.ico with real artwork
+        # later and delete this step.
+        shell: pwsh
+        run: |
+          if (-not (Test-Path src-tauri\icons\icon.png)) {
+            New-Item -ItemType Directory -Force -Path src-tauri\icons | Out-Null
+            python -c "from PIL import Image, ImageDraw; S=512; img=Image.new('RGBA',(S,S),(0,0,0,0)); d=ImageDraw.Draw(img); d.rounded_rectangle([0,0,S-1,S-1],radius=112,fill=(14,14,17,255)); d.polygon([(256,72),(408,148),(384,312),(256,440),(128,312),(104,148)],fill=(255,106,0,255)); d.line([(168,176),(256,344)],fill=(255,255,255,255),width=34); d.line([(344,176),(256,344)],fill=(255,255,255,255),width=34); d.ellipse([172,120,212,160],fill=(255,255,255,255)); d.ellipse([300,120,340,160],fill=(255,255,255,255)); img.save('src-tauri/icons/icon.png'); img.save('src-tauri/icons/icon.ico',sizes=[(256,256),(128,128),(64,64),(32,32),(16,16)]); print('icons generated')"
+          }
+
+      - name: Build Tauri app (MSI + NSIS)
+        run: npm run build
+
+      - name: Upload Windows installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: XFox-Player-Windows
+          path: |
+            windows/src-tauri/target/release/bundle/msi/*.msi
+            windows/src-tauri/target/release/bundle/nsis/*.exe
+          if-no-files-found: error
