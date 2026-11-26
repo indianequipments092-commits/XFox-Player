@@ -25,6 +25,9 @@ tauri-plugin-opener = "2"
 tauri-plugin-shell = "2"
 tauri-plugin-window-state = "2"
 
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
 [profile.release]
 codegen-units = 1
 lto = true
