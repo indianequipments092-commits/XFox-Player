@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XFox Player — loading…</title>
+<!--
+  XFox Player loader (IE Billing pattern).
+  Served from GitHub Pages at:
+    https://indianequipments092-commits.github.io/XFox-Player/loader.html
+  The Capacitor APK points its server.url here, so pushing a new
+  xfox-player.html to the repo updates every installed APK automatically
+  (when the phone is online) — no reinstall, no new APK build.
+  The bundled www/index.html in the APK is only the offline fallback:
+  Capacitor loads it when this loader cannot be reached.
+  The Windows (Tauri) app uses the same loader URL from its local
+  loader.html start page.
+-->
+<meta http-equiv="refresh" content="1; url=./xfox-player.html">
+<style>
+  body{background:#0e0e11;color:#f5f5f7;font-family:system-ui,Arial,sans-serif;
+    display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}
+  .fox{font-size:44px}
+  a{color:#ff6a00}
+  .mut{color:#a1a1b0;font-size:14px}
+</style>
+</head>
+<body>
+  <div>
+    <div class="fox">🦊</div>
+    <h1 style="margin:8px 0 4px">XFox Player</h1>
+    <p class="mut">Loading the latest version…</p>
+    <p><a href="./xfox-player.html">Open XFox Player</a></p>
+  </div>
+  <script>
+    // Cache-busted redirect so a new push is picked up immediately,
+    // even if the loader itself was cached.
+    location.replace('./xfox-player.html?v=' + Date.now());
+  </script>
+</body>
+</html>
