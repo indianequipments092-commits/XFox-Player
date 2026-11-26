@@ -46,8 +46,16 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android SDK licenses (non-interactive)
+        # FIX: setup-android@v3 ran `sdkmanager --licenses` interactively and
+        # hung on "Accept? (y/N):" for 7 licenses, failing the run in 17s.
+        # ubuntu-latest already ships a preinstalled SDK (ANDROID_HOME), so
+        # skip setup-android and accept all licenses with `yes |` instead.
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls "$ANDROID_HOME/cmdline-tools/" || true
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-34" "build-tools;34.0.0" || true
 
       - name: Check signing secrets
         id: signing
